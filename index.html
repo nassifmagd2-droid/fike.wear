@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fike. wear | Men's Boxy Hoodies & Sweatpants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #151518;
+      --surface-2: #1e1e23;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+      --accent-ink: #0c0c0e;
+      --border: rgba(255, 255, 255, 0.12);
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 12, 14, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #18181d 0%, #101013 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+      padding-bottom: 48px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img-box {
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-cat {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .size-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    /* Drawer & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 1.1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .admin-list-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 18px;
+      background: #09090b;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #admin-trigger-btn {
+      font-size: 0.72rem;
+      color: #71717a;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    #admin-trigger-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 90;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div>
+        <span class="brand" id="ui-brand-name">fike. wear</span>
+        <span class="brand-sub" id="ui-brand-tagline">Men's Boxy Hoodies & Sweatpants</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="open-cart-btn">
+          السلة (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-badge" id="ui-hero-badge">إصدار رجالي وشبابي — قصّة بوكس فيت</span>
+        <h1 id="ui-hero-title">هودي بوكس فيت وسويت بانتس بخامة تقيلة وثبات يومي</h1>
+        <p id="ui-hero-desc">تشكيلة حصرية للرجال والشباب تجمع بين القصّة المريحة والستايل العملي، مع شحن سريع وطلب مباشر عبر واتساب.</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="category-tabs"></div>
+      <div style="font-size: 0.85rem; color: var(--muted);" id="ui-shipping-hint"></div>
+    </div>
+
+    <section class="products-grid" id="products-grid"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div id="ui-footer-address">المحلة الكبرى — شارع شكري القواتلي</div>
+        <div id="ui-footer-phone">واتساب: +201013088285</div>
+      </div>
+      <div class="footer-bottom">
+        <span style="font-size: 0.75rem; color: #71717a;">© <span id="year-now"></span> fike. wear</span>
+        <button type="button" id="admin-trigger-btn" title="Alt + A">لوحة التحكم</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="overlay" id="cart-modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">سلة الطلبات</span>
+        <button type="button" class="close-btn" data-close="cart-modal">×</button>
+      </div>
+      <div id="cart-items-list" style="display: grid; gap: 10px;"></div>
+      <div id="cart-summary" style="display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.92rem;"></div>
+      <form id="checkout-form" style="display: grid; gap: 12px;">
+        <div class="field-grid">
+          <div class="field">
+            <label>الاسم بالكامل</label>
+            <input type="text" id="cust-name" required placeholder="مثال: كريم محمود" />
+          </div>
+          <div class="field">
+            <label>رقم الهاتف / واتساب</label>
+            <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" />
+          </div>
+        </div>
+        <div class="field">
+          <label>العنوان بالتفصيل</label>
+          <input type="text" id="cust-address" required placeholder="المحافظة، المنطقة، الشارع..." />
+        </div>
+        <div class="field">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <input type="text" id="cust-notes" placeholder="أي ملاحظات على المقاس أو التوصيل" />
+        </div>
+        <button type="submit" class="btn btn-primary">تأكيد الطلب وإرسال عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="overlay" id="pin-modal" aria-hidden="true">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-head">
+        <span class="modal-title">دخول لوحة التحكم</span>
+        <button type="button" class="close-btn" data-close="pin-modal">×</button>
+      </div>
+      <form id="pin-form" style="display: grid; gap: 12px;">
+        <div class="field">
+          <label>أدخل الرمز السري</label>
+          <input type="password" id="pin-input" required placeholder="••••" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="overlay" id="admin-modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">لوحة تحكم fike. wear</span>
+        <button type="button" class="close-btn" data-close="admin-modal">×</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="chip active" data-admin-tab="products">المنتجات والصور</button>
+        <button type="button" class="chip" data-admin-tab="orders">الطلبات الواردة</button>
+        <button type="button" class="chip" data-admin-tab="ui">نصوص وواجهة الموقع</button>
+        <button type="button" class="chip" data-admin-tab="shipping">الشحن والأقسام</button>
+        <button type="button" class="chip" data-admin-tab="settings">بيانات المتجر والأمان</button>
+      </div>
+
+      <div id="admin-tab-content" style="display: grid; gap: 14px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'fike_wear_store_v1';
+    const ADMIN_PIN = '1234';
+
+    const DEFAULT_STATE = {
+      brandName: 'fike. wear',
+      tagline: "Men's Boxy Hoodies & Sweatpants",
+      heroBadge: 'إصدار رجالي وشبابي — قصّة بوكس فيت',
+      heroTitle: 'هودي بوكس فيت وسويت بانتس بخامة تقيلة وثبات يومي',
+      heroDesc: 'تشكيلة حصرية للرجال والشباب تجمع بين القصّة المريحة والستايل العملي، مع شحن سريع وطلب مباشر عبر واتساب.',
+      address: 'المحلة الكبرى — شارع شكري القواتلي',
+      whatsapp: '201013088285',
+      shippingCost: 65,
+      freeShippingThreshold: 1800,
+      categories: ['الكل', 'هودي بوكس فيت', 'سويت بانتس'],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      products: [
+        {
+          id: 'p1',
+          title: 'Shadow Boxy Hoodie',
+          category: 'هودي بوكس فيت',
+          price: 850,
+          image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p2',
+          title: 'Asphalt Boxy Hoodie',
+          category: 'هودي بوكس فيت',
+          price: 880,
+          image: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p3',
+          title: 'Heavyweight Relaxed Sweatpants',
+          category: 'سويت بانتس',
+          price: 720,
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p4',
+          title: 'Carbon Wide Sweatpants',
+          category: 'سويت بانتس',
+          price: 750,
+          image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      cart: [],
+      orders: [],
+      activeCategory: 'الكل',
+      activeAdminTab: 'products'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_STATE.categories,
+          products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_STATE.products,
+          cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+          orders: Array.isArray(parsed.orders) ? parsed.orders : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll('.overlay').forEach((overlay) => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('open');
+      });
+    });
+
+    function renderStore() {
+      document.getElementById('ui-brand-name').textContent = state.brandName;
+      document.getElementById('ui-brand-tagline').textContent = state.tagline;
+      document.getElementById('ui-hero-badge').textContent = state.heroBadge;
+      document.getElementById('ui-hero-title').textContent = state.heroTitle;
+      document.getElementById('ui-hero-desc').textContent = state.heroDesc;
+      document.getElementById('ui-footer-address').textContent = state.address;
+      document.getElementById('ui-footer-phone').textContent = `واتساب: +${state.whatsapp}`;
+      document.getElementById('year-now').textContent = new Date().getFullYear();
+
+      const shippingText = state.freeShippingThreshold > 0
+        ? `الشحن: ${state.shippingCost} ج.م (مجاني للطلبات فوق ${state.freeShippingThreshold} ج.م)`
+        : `الشحن: ${state.shippingCost} ج.م`;
+      document.getElementById('ui-shipping-hint').textContent = shippingText;
+
+      const tabsWrap = document.getElementById
